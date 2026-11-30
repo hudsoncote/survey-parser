@@ -37,7 +37,7 @@ chmod +x survey.sh
 ./survey.sh sync                                          # downloads the Sheet as a TSV
 ./survey.sh clean                                         # formats messy data nicely
 ./survey.sh list                                          # lists all data in a table
-./survey.sh find --location "Name" --years 2015-2018      # searches data by certain tags
+./survey.sh find --name "Name" --year XXXX                # searches data by certain tags
 ./survey.sh export json                                   # exports data as a JSON
 ```
 
@@ -46,11 +46,11 @@ chmod +x survey.sh
 Run these commands with the fake demo sheet:
 
 ```bash
-./survey.sh set-url 'https://docs.google.com/spreadsheets/d/1bxEPCMjzX4n6OIU3PZ9S_ujLcZ6MI84uvVc4mwIzRic/edit?gid=159651172'
+./survey.sh set-url "https://docs.google.com/spreadsheets/d/1bxEPCMjzX4n6OIU3PZ9S_ujLcZ6MI84uvVc4mwIzRic/edit?gid=159651172"
 ./survey.sh sync
 ./survey.sh clean
 ./survey.sh list
-./survey.sh find --camp 'Camp C' --year 2015
+./survey.sh find --camp "Camp C" --year 2015
 ./survey.sh export
 ./survey.sh export --private
 ```
