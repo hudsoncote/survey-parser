@@ -32,6 +32,18 @@ cd survey-parser
 chmod +x survey.sh
 ```
 
+## Usage
+
+| Command | What it does |
+| --- | --- |
+| `./survey.sh set-url "Sheet URL"` | Saves the Google Sheets link. |
+| `./survey.sh sync` | Downloads the sheet as a TSV file. |
+| `./survey.sh clean` | Renames the columns and blanks out years that aren’t four digits. |
+| `./survey.sh list` | Prints the cleaned TSV. |
+| `./survey.sh find --camp "Camp C" --year 2015` | Prints responses that match both filters. |
+| `./survey.sh export` | Prints the cleaned responses as JSON. |
+| `./survey.sh export --private` | Prints JSON with the contact field removed. |
+
 ## Example Run
 
 Run these commands with the fake demo sheet:
@@ -44,13 +56,16 @@ Run these commands with the fake demo sheet:
 ./survey.sh find --camp "Camp C" --year 2015
 ./survey.sh export
 ./survey.sh export --private
+./survey.sh export > responses.json
 ```
 
-`sync` downloads the sheet to `data/raw.tsv`, and `clean` writes `data/cleaned.tsv`. The demo’s `list` command prints the four responses as displayed in the Google Sheet. The `find` command prints the TSV header and two Camp C responses whose years included 2015.
+`sync` downloads the sheet to `data/raw.tsv`. `clean` cleans the data and creates `data/cleaned.tsv`. The demo’s `list` command prints the four responses as displayed in the Google Sheet. The `find` command prints the TSV header and two Camp C responses whose years included 2015.
 
 `find` filters are `--name`, `--camp`, `--school`, `--year`, `--start-year`, and `--end-year`.
 
-The sheet must be set to "Anyone with the link can view." Use the column order of the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes, or reset it entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
+`export` prints JSON in the terminal. Adding `> responses.json` saves that output to a file in the project folder, if needed.
+
+The sheet must be set to "Anyone with the link can view." Use the same column order as in the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes, or reset it entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
 
 ## Roadmap
 
