@@ -49,4 +49,34 @@ case "$1" in
     fi
     echo "success, downloaded data/raw.tsv. run ./survey.sh clean next"
     ;;
+
+    clean)
+    if [ ! -s data/raw.tsv ]; then
+      echo "run ./survey.sh sync first" >&2
+      exit 1
+    fi
+
+    # keep tabs between columns even when awk changes a year
+    awk -F '\t' '
+      BEGIN { OFS = "\t" }
+
+      # replace the long form questions with short names for json keys
+      NR == 1 {
+        print "timestamp", "name", "camp", "school", "start_year", "end_year",
+              "school_memories", "outside_memories", "favorite_location", "other", "contact"
+        next
+      }
+
+      # remove the extra carriage return google sometimes puts at the end of a line
+      { sub(/\r$/, "") }
+
+      # skip blank rows and clear years that arent four digits
+      NF {
+        if ($5 !~ /^[0-9][0-9][0-9][0-9]$/) $5 = ""
+        if ($6 !~ /^[0-9][0-9][0-9][0-9]$/) $6 = ""
+        print
+      }
+    ' data/raw.tsv > data/cleaned.tsv || exit 1
+    echo "success, saved data/cleaned.tsv"
+    ;;
 esac
