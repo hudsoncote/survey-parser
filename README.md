@@ -37,8 +37,8 @@ chmod +x survey.sh
 ./survey.sh sync                                          # downloads the Sheet as a TSV
 ./survey.sh clean                                         # formats messy data nicely
 ./survey.sh list                                          # lists all data in a table
-./survey.sh find --name "Name" --year XXXX                # searches data by certain tags
-./survey.sh export json                                   # exports data as a JSON
+./survey.sh find --camp "Camp C" --year 2015              # searches data by certain tags
+./survey.sh export                                        # exports data as a JSON
 ```
 
 ## Demo
@@ -57,7 +57,7 @@ Run these commands with the fake demo sheet:
 
 This demo downloads the fake Google Sheet as a TSV file and runs through all the commands. The "find" commands prints the TSV header and responses that include both "Camp C" and the year 2015.
 
-`find` filters are `--name`, `--camp`, `--school`, `year`, `--start-year`, and `--end-year`.
+`find` filters are `--name`, `--camp`, `--school`, `--year`, `--start-year`, and `--end-year`.
 
 The sheet must be set to "Anyone with the link can view." Use the column order of the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes, or reset it entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
 
