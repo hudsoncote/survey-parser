@@ -126,4 +126,25 @@ case "$1" in
         (year == "" || ($5 != "" && $6 != "" && $5 <= year && year <= $6)))
         ' data/cleaned.tsv
         ;;
+    
+    export)
+        if [[ -n $2 && $2 != --private ]]; then
+        echo "usage: ./survey.sh export [--private]" >&2
+        exit 1
+        fi
+
+        # pair each column name with its answer to make one json object per row
+        jq -Rn --arg option "$2" '
+        (input | split("\t")) as $headers |
+        [inputs | [$headers, split("\t")] | transpose |
+            map({key: .[0], value: (.[1] // "")}) | from_entries |
+            # remove contact from the json object when private export was requested
+            if $option == "--private" then del(.contact) else . end]
+        ' < data/cleaned.tsv
+        ;;
+
+        *)
+        echo "usage: ./survey.sh set-url URL | sync | clean | list | find FILTER VALUE ... | export [--private]"
+        echo "filters: --name, --camp, --school, --year, --start-year, --end-year"
+        ;;
 esac
