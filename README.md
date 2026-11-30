@@ -59,13 +59,13 @@ Run these commands with the fake demo sheet:
 ./survey.sh export > responses.json
 ```
 
-`sync` downloads the sheet to `data/raw.tsv`. `clean` cleans the data and creates `data/cleaned.tsv`. The demo’s `list` command prints the four responses as displayed in the Google Sheet. The `find` command prints the TSV header and two Camp C responses whose years included 2015.
+`sync` downloads the sheet to `data/raw.tsv`. `clean` cleans the data and creates `data/cleaned.tsv`. The demo’s `list` command prints the responses as displayed in the Google Sheet. The `find` command prints the TSV header and Camp C responses whose years included 2015.
 
 `find` filters are `--name`, `--camp`, `--school`, `--year`, `--start-year`, and `--end-year`.
 
-`export` prints JSON in the terminal. Adding `> responses.json` saves that output to a file in the project folder, if needed.
+`export` prints JSON in the terminal. Adding `> responses.json` as in `export > responses.json` saves that output to a file in the project folder, if needed. Replace "responses" with another file name if preferred.
 
-The sheet must be set to "Anyone with the link can view." Use the same column order as in the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes, or reset it entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
+The sheet must be set to "Anyone with the link can view." Use the same column order as in the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes to ensure that the data is updated, or set a new sheet entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
 
 ## Roadmap
 
@@ -82,7 +82,7 @@ Scheduled features:
 
 ## Demo
 
-Video walkthrough in progress.
+https://www.youtube.com/watch?v=1zI-MZS6jlo
 
 ## Author
 
