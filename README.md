@@ -24,24 +24,15 @@ For my personal use, I sent a Google Form to all of my old friends with question
 
 ## Setup
 
+This project uses Git, Bash, `curl`, `awk`, and `jq`. If `jq` is missing, run `brew install jq` on macOS with Homebrew or `sudo apt install jq` on Debian or Ubuntu.
+
 ```bash
 git clone https://github.com/hudsoncote/survey-parser
 cd survey-parser
 chmod +x survey.sh
 ```
 
-## Usage
-
-```
-./survey.sh set-url "Sheet URL"                           # saves the Google Sheet URL
-./survey.sh sync                                          # downloads the Sheet as a TSV
-./survey.sh clean                                         # formats messy data nicely
-./survey.sh list                                          # lists all data in a table
-./survey.sh find --camp "Camp C" --year 2015              # searches data by certain tags
-./survey.sh export                                        # exports data as a JSON
-```
-
-## Demo
+## Example Run
 
 Run these commands with the fake demo sheet:
 
@@ -55,7 +46,7 @@ Run these commands with the fake demo sheet:
 ./survey.sh export --private
 ```
 
-This demo downloads the fake Google Sheet as a TSV file and runs through all the commands. The "find" commands prints the TSV header and responses that include both "Camp C" and the year 2015.
+`sync` downloads the sheet to `data/raw.tsv`, and `clean` writes `data/cleaned.tsv`. The demo’s `list` command prints the four responses as displayed in the Google Sheet. The `find` command prints the TSV header and two Camp C responses whose years included 2015.
 
 `find` filters are `--name`, `--camp`, `--school`, `--year`, `--start-year`, and `--end-year`.
 
@@ -63,9 +54,14 @@ The sheet must be set to "Anyone with the link can view." Use the column order o
 
 ## Roadmap
 
+- [x] Save the sheet link and download responses as TSV
+- [x] Clean and list responses
+- [x] Search by name, camp, school, or year
+- [x] Export responses as JSON
+
 Scheduled features:
 
-- [x] "--private" export that hides contact info
+- [x] `--private` export that hides contact info
 - [ ] CSV export
 - [ ] Website for sharing the directory
 
