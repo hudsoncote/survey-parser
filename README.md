@@ -47,7 +47,7 @@ The included fake sample data can be used to try the tool without your own Form/
 ## Roadmap
 
 - [ ] CSV export
-- [ ] "--public" export that hides contact info
+- [x] "--private" export that hides contact info
 - [ ] Website for sharing the directory
 
 ## Author
