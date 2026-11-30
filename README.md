@@ -1,6 +1,6 @@
 # Survey Parser
 
-A Bash command-line tool that downloads Google Form responses and lets you search, compare, and export them.
+A Bash command-line tool that downloads Google Form responses and lets you search, list, and export them.
 
 (For the sake of privacy, all info in this project repository is anonymized as a general "Survey Parser" rather than my intended "(Redacted) Alumni Archive" name to hide personal details.)
 
@@ -19,7 +19,7 @@ For my personal use, I sent a Google Form to all of my old friends with question
 ## Tech Stack
 
 - **Language:** Bash
-- **External tools:** curl, awk, sed, tr, sort, cut, grep, column
+- **External tools:** curl, awk, jq
 - **Data:** Google Form connected to a Google Sheet, stored as a TSV
 
 ## Setup
@@ -29,9 +29,6 @@ git clone https://github.com/hudsoncote/survey-parser
 cd survey-parser
 chmod +x survey.sh
 ```
-
-The Google Sheet must be shared as "anyone with the link can view."
-The included fake sample data can be used to try the tool without your own Form/Sheet.
 
 ## Usage
 
@@ -44,11 +41,37 @@ The included fake sample data can be used to try the tool without your own Form/
 ./survey.sh export json                                   # exports data as a JSON
 ```
 
+## Demo
+
+Run these commands with the fake demo sheet:
+
+```bash
+./survey.sh set-url 'https://docs.google.com/spreadsheets/d/1bxEPCMjzX4n6OIU3PZ9S_ujLcZ6MI84uvVc4mwIzRic/edit?gid=159651172'
+./survey.sh sync
+./survey.sh clean
+./survey.sh list
+./survey.sh find --camp 'Camp C' --year 2015
+./survey.sh export
+./survey.sh export --private
+```
+
+This demo downloads the fake Google Sheet as a TSV file and runs through all the commands. The "find" commands prints the TSV header and responses that include both "Camp C" and the year 2015.
+
+`find` filters are `--name`, `--camp`, `--school`, `year`, `--start-year`, and `--end-year`.
+
+The sheet must be set to "Anyone with the link can view." Use the column order of the demo sheet. Make sure to run `sync` and `clean` again after the sheet changes, or reset it entirely with `set-url`. The `--private` flag removes the contact field from the JSON export only.
+
 ## Roadmap
 
-- [ ] CSV export
+Scheduled features:
+
 - [x] "--private" export that hides contact info
+- [ ] CSV export
 - [ ] Website for sharing the directory
+
+## Demo
+
+Video walkthrough in progress.
 
 ## Author
 
