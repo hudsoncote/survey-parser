@@ -21,6 +21,7 @@ case "$1" in
         fi
 
         # save the link so sync can use it in a later run
+        mkdir -p data || exit 1
         printf '%s\n' "$2" > data/sheet-url || exit 1
         echo "success, saved the sheet link"
         ;;
