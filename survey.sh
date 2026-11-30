@@ -5,10 +5,10 @@ cd "$(dirname "$0")" || exit 1
 
 # these three commands all need the cleaned file
 case "$1" in
-  list|find|export)
+    list|find|export)
     if [ ! -s data/cleaned.tsv ]; then
-      echo "run ./survey.sh sync and ./survey.sh clean first" >&2
-      exit 1
+        echo "run ./survey.sh sync and ./survey.sh clean first" >&2
+        exit 1
     fi
     ;;
 esac
@@ -82,5 +82,48 @@ case "$1" in
         
     list)
         cat data/cleaned.tsv
+        ;;
+
+    find)
+        # drop "find" so the first filter is now $1
+        shift
+        if [ "$#" -eq 0 ]; then
+        echo "usage: ./survey.sh find FILTER VALUE ..." >&2
+        exit 1
+        fi
+
+        # each filter takes two arguments, like --camp "Camp A"
+        name= camp= school= year= start= end=
+        while [ "$#" -gt 0 ]; do
+        if [[ -z $2 || $2 == --* ]]; then
+            echo "missing value for $1" >&2
+            exit 1
+        fi
+        case "$1" in
+            --name) name="$2" ;;
+            --camp|--campus) camp="$2" ;;
+            --school) school="$2" ;;
+            --year) year="$2" ;;
+            --start-year) start="$2" ;;
+            --end-year) end="$2" ;;
+            *) echo "unknown filter: $1" >&2; exit 1 ;;
+        esac
+
+        # move past the flag and its value to get to the next pair
+        shift 2 || exit 1
+        done
+
+        # -v passes the filter values from bash into awk
+        awk -F '\t' -v name="$name" -v camp="$camp" -v school="$school" \
+            -v year="$year" -v start="$start" -v end="$end" '
+        
+        NR == 1 ||
+        ((name == "" || tolower($2) == tolower(name)) &&
+        (camp == "" || tolower($3) == tolower(camp)) &&
+        (school == "" || tolower($4) == tolower(school)) &&
+        (start == "" || $5 == start) &&
+        (end == "" || $6 == end) &&
+        (year == "" || ($5 != "" && $6 != "" && $5 <= year && year <= $6)))
+        ' data/cleaned.tsv
         ;;
 esac
